@@ -3,13 +3,12 @@
 
 import os
 import sys
-import requests
 from dotenv import load_dotenv
+from elevenlabs.client import ElevenLabs
 
 load_dotenv()
 
 API_KEY = os.getenv("ELEVENLABS_API_KEY")
-API_URL = "https://api.elevenlabs.io/v1/speech-to-text"
 
 
 def transcribe(file_path: str) -> dict:
@@ -20,16 +19,18 @@ def transcribe(file_path: str) -> dict:
     if not os.path.exists(file_path):
         raise FileNotFoundError(f"Audio file not found: {file_path}")
 
-    headers = {"xi-api-key": API_KEY}
+    client = ElevenLabs(api_key=API_KEY)
 
     with open(file_path, "rb") as audio_file:
-        files = {"file": audio_file}
-        data = {"model_id": "scribe_v1"}
+        result = client.speech_to_text.convert(
+            file=audio_file,
+            model_id="scribe_v2",
+            language_code="hun",
+            num_speakers=5,
+            diarize=True,
+        )
 
-        response = requests.post(API_URL, headers=headers, files=files, data=data)
-        response.raise_for_status()
-
-    return response.json()
+    return result
 
 
 def main():
@@ -42,7 +43,7 @@ def main():
 
     result = transcribe(file_path)
     print("\n--- Transcription ---")
-    print(result.get("text", result))
+    print(result.text if hasattr(result, 'text') else result)
 
 
 if __name__ == "__main__":

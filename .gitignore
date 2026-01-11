@@ -1,1 +1,4 @@
 .env
+inputs
+outputs
+.mypy_cache
