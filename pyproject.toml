@@ -9,3 +9,25 @@ dependencies = [
     "python-dotenv",
     "elevenlabs>=2.29.0",
 ]
+
+[tool.pyrefly]
+python-version = "3.13"
+python-platform = "linux"
+
+project-includes = ["*.py"]
+project-excludes = [
+    ".venv/**",
+    ".mypy_cache/**",
+    "__pycache__/**",
+    "build/**",
+    "dist/**",
+]
+
+untyped-def-behavior = "check-and-infer-return-type"
+infer-with-first-use = true
+use-ignore-files = true
+
+[dependency-groups]
+dev = [
+    "pyrefly>=0.47.0",
+]
